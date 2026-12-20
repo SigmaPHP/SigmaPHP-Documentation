@@ -70,6 +70,16 @@ return [
     'providers_path' => env('PROVIDERS_PATH', 'app/Providers'),
 
     /**
+     * Events files path.
+     */
+    'events_path' => env('EVENTS_PATH', 'app/Events'),
+
+    /**
+     * Listeners files path.
+     */
+    'listeners_path' => env('LISTENERS_PATH', 'app/Listeners'),
+
+    /**
      * HTTP method override.
      */
     'allow_http_method_override' => true,

@@ -1,0 +1,160 @@
+<p>
+    SigmaPHP includes a lightweight, <strong>PSR-14 compatible</strong> Events
+    component built around the event/dispatcher mechanism. In this pattern, your
+    application emits an <strong>event</strong> object whenever something
+    noteworthy happens, and a central <strong>dispatcher</strong> notifies all
+    <strong>listeners</strong> registered for that event.
+</p>
+
+<p>
+    By separating the code that announces an action from the code that reacts to
+    it, your application stays loosely coupled and easier to extend. For
+    example, creating an order can simply dispatch a single event while
+    independent listeners handle logging, notifications, analytics, or
+    follow-up workflows—without modifying the original code that created the
+    order.
+</p>
+
+<h3>Synchronous Execution</h3>
+
+<p>
+    Event dispatching in SigmaPHP is <strong>synchronous</strong>, not
+    asynchronous. When you dispatch an event, the dispatcher executes every
+    attached listener immediately in priority order within the same PHP request
+    or console process, and <code>dispatch()</code> only returns after the
+    listeners finish (or propagation is stopped).
+</p>
+
+<p>
+    If an event needs to trigger slow or background work—such as sending bulk
+    emails, processing media, or calling external services—your listener can
+    push a message or job to an asynchronous queue or messaging tool such as
+    <strong>Amazon SQS</strong>, <strong>RabbitMQ</strong>, or any other queue
+    or background processing system.
+</p>
+
+<h3>Creating an Event</h3>
+
+<p>
+    SigmaPHP provides a CLI utility for generating new event classes. Use the
+    <code>create:event</code> command followed by the desired class name:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli create:event NewOrderEvent
+    </code></pre>
+</div>
+
+<p>
+    This command generates a new event class inside your application's
+    configured events directory using the following structure:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Events;
+
+use SigmaPHP\Events\Event;
+
+class NewOrderEvent extends Event
+&#123;
+    //
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    By default, events are stored in <code>app/Events</code>. You can customize
+    this location through the <code>events_path</code> setting in
+    <code>config/app.php</code>:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+/**
+ * Events files path.
+ */
+'events_path' =&gt; env('EVENTS_PATH', 'app/Events'),
+    </code></pre>
+</div>
+
+<h3>Event Structure</h3>
+
+<p>
+    An event class acts as a data container describing what happened. You can
+    accept any required data through the constructor and expose it to listeners
+    via getter methods:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Events;
+
+use SigmaPHP\Events\Event;
+
+class NewOrderEvent extends Event
+&#123;
+    public function __construct(
+        protected array $order,
+    ) &#123;&#125;
+
+    public function getOrder(): array
+    &#123;
+        return $this-&gt;order;
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    When you extend <code>SigmaPHP\Events\Event</code>, your event class
+    automatically inherits propagation control support. Alternatively, you can
+    implement <code>SigmaPHP\Events\Interfaces\EventInterface</code> directly
+    (which extends PSR-14's
+    <code>Psr\EventDispatcher\StoppableEventInterface</code>):
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace SigmaPHP\Events\Interfaces;
+
+use Psr\EventDispatcher\StoppableEventInterface;
+
+interface EventInterface extends StoppableEventInterface
+&#123;
+    public function isPropagationStopped() : bool;
+
+    public function stopPropagation() : void;
+&#125;
+    </code></pre>
+</div>
+
+<h3>Event Propagation</h3>
+
+<p>
+    Event classes inheriting from <code>SigmaPHP\Events\Event</code> provide two
+    methods to control whether subsequent listeners should execute:
+</p>
+
+<ul>
+    <li>
+        <code>stopPropagation(): void</code> — Marks the event as stopped so
+        that remaining listeners will not be called.
+    </li>
+    <li>
+        <code>isPropagationStopped(): bool</code> — Returns <code>true</code> if
+        propagation has been stopped; otherwise, returns <code>false</code>.
+    </li>
+</ul>

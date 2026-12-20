@@ -33,6 +33,7 @@ class CategorySeeder extends Seeder
                 ['name' => 'ORM', 'version_id' => $version, 'parent_id' => 0],
                 ['name' => 'Dependency Injection', 'version_id' => $version, 'parent_id' => 0],
                 ['name' => 'Console', 'version_id' => $version, 'parent_id' => 0],
+                ['name' => 'Events', 'version_id' => $version, 'parent_id' => 0],
                 ['name' => 'Misc', 'version_id' => $version, 'parent_id' => 0],
 
                 // Getting Started
@@ -76,6 +77,12 @@ class CategorySeeder extends Seeder
                 ['name' => 'Creating Commands', 'version_id' => $version, 'parent_id' => ++$index],
                 ['name' => 'Command Features', 'version_id' => $version, 'parent_id' => $index],
                 ['name' => 'Available Utilities', 'version_id' => $version, 'parent_id' => $index],
+
+                // Events
+                ['name' => 'Defining Events', 'version_id' => $version, 'parent_id' => ++$index],
+                ['name' => 'Registering Listeners', 'version_id' => $version, 'parent_id' => $index],
+                ['name' => 'Dispatching Events', 'version_id' => $version, 'parent_id' => $index],
+                ['name' => 'Core Events', 'version_id' => $version, 'parent_id' => $index],
 
                 // Misc
                 ['name' => 'Helpers', 'version_id' => $version, 'parent_id' => ++$index],

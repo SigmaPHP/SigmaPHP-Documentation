@@ -228,19 +228,44 @@ class PageSeeder extends Seeder
                 [
                     'category_id' => $this->getCategoryID('creating_commands'),
                     'content' => $this->getContent('console/creating_commands'),
-                    'tags' => 'sigmaphp,php framework,dependency injection,service providers,container'
+                    'tags' => 'sigmaphp,php framework,cli,commands,console'
                 ],
 
                 [
                     'category_id' => $this->getCategoryID('command_features'),
                     'content' => $this->getContent('console/command_features'),
-                    'tags' => 'sigmaphp,php framework,dependency injection,service providers,container'
+                    'tags' => 'sigmaphp,php framework,cli,commands,console'
                 ],
 
                 [
                     'category_id' => $this->getCategoryID('available_utilities'),
                     'content' => $this->getContent('console/available_utilities'),
-                    'tags' => 'sigmaphp,php framework,dependency injection,service providers,container'
+                    'tags' => 'sigmaphp,php framework,cli,commands,console'
+                ],
+
+                // Events
+                [
+                    'category_id' => $this->getCategoryID('defining_events'),
+                    'content' => $this->getContent('events/defining_events'),
+                    'tags' => 'sigmaphp,php framework,events, listeners, event dispatcher'
+                ],
+
+                [
+                    'category_id' => $this->getCategoryID('registering_listeners'),
+                    'content' => $this->getContent('events/registering_listeners'),
+                    'tags' => 'sigmaphp,php framework,events, listeners, event dispatcher'
+                ],
+
+                [
+                    'category_id' => $this->getCategoryID('dispatching_events'),
+                    'content' => $this->getContent('events/dispatching_events'),
+                    'tags' => 'sigmaphp,php framework,events, listeners, event dispatcher'
+                ],
+
+                [
+                    'category_id' => $this->getCategoryID('core_events'),
+                    'content' => $this->getContent('events/core_events'),
+                    'tags' => 'sigmaphp,php framework,events, listeners, event dispatcher'
                 ],
 
                 // Misc
@@ -253,7 +278,7 @@ class PageSeeder extends Seeder
                 [
                     'category_id' => $this->getCategoryID('collections'),
                     'content' => $this->getContent('misc/collections'),
-                    'tags' => 'sigmaphp,php framework,collections,arrays,OPP'
+                    'tags' => 'sigmaphp,php framework,collections,arrays,declarative'
                 ],
 
                 [

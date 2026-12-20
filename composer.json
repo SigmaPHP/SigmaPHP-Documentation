@@ -1,8 +1,18 @@
 {
-    "name": "sigmaphp/sigmaphp",
-    "description": "SigmaPHP Web Development Framework",
-	"keywords": ["SigmaPHP", "framework"],
+    "name": "sigmaphp/sigmaphp-documentation",
+    "description": "SigmaPHP Official Documentation",
+	"keywords": ["SigmaPHP", "framework", "documentation"],
 	"license": "MIT",
+    "authors": [
+        {
+            "name": "Mohamed Yousef",
+            "email": "mohamed.yousef@sigmaphp.com"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/SigmaPHP/SigmaPHP-Documentation",
+        "issues": "https://github.com/SigmaPHP/SigmaPHP-Documentation/issues"
+    },
     "autoload": {
         "psr-4": {
             "App\\": "app/"

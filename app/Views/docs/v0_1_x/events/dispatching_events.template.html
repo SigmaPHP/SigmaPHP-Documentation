@@ -1,0 +1,163 @@
+<p>
+    Once your events and listeners are registered, you can trigger them from
+    anywhere in your application using the event dispatcher. The dispatcher
+    executes all listeners attached to the event synchronously in priority order
+    (highest first), and stops early if propagation is halted.
+</p>
+
+<h3>Accessing the Dispatcher</h3>
+
+<p>
+    SigmaPHP registers the shared <code>SigmaPHP\Events\Dispatcher</code>
+    instance through
+    <code>\SigmaPHP\Core\Providers\EventDispatcherServiceProvider::class</code>
+    in <code>config/providers.php</code> under the container key
+    <code>dispatcher</code>.
+</p>
+
+<p>
+    You can retrieve it anywhere using the <code>container()</code> helper:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+$dispatcher = container('dispatcher');
+    </code></pre>
+</div>
+
+<p>
+    Inside a service provider's <code>boot()</code> method, you can also call
+    <code>$container-&gt;get('dispatcher')</code> directly on the container
+    instance passed to the method.
+</p>
+
+<h3>Dispatching an Event</h3>
+
+<p>
+    To dispatch an event, pass an instance of the event class to
+    <code>dispatch()</code>. The dispatcher invokes each attached listener's
+    <code>handle()</code> method with that event object and returns the event
+    instance:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Controllers;
+
+use App\Events\NewOrderEvent;
+use SigmaPHP\Core\Controllers\BaseController;
+
+class OrderController extends BaseController
+&#123;
+    public function store()
+    &#123;
+        $order = [
+            'id' =&gt; 101,
+            'total' =&gt; 99.50,
+        ];
+
+        $event = container('dispatcher')-&gt;dispatch(
+            new NewOrderEvent($order)
+        );
+
+        // Return a response...
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<h3>Dispatching Events Without Listeners</h3>
+
+<p>
+    It is safe to dispatch an event that has no registered listeners. If no
+    listeners are attached for the given event, <code>dispatch()</code> simply
+    returns the event unchanged without throwing an exception.
+</p>
+
+<h3>Checking Propagation Status</h3>
+
+<p>
+    Because <code>dispatch()</code> returns the event object, you can inspect
+    whether a listener halted propagation and adjust your application flow
+    accordingly:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+$event = container('dispatcher')-&gt;dispatch(new NewOrderEvent($order));
+
+if ($event-&gt;isPropagationStopped()) &#123;
+    // A listener stopped propagation (for example, validation failed).
+    return $this-&gt;response-&gt;setStatusCode(422);
+&#125;
+    </code></pre>
+</div>
+
+<h3>Exceptions</h3>
+
+<p>
+    The dispatcher may throw the following exceptions under invalid usage:
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Exception</th>
+            <th>Namespace</th>
+            <th>When It Is Thrown</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>ListenerNotFoundException</code></td>
+            <td><code>SigmaPHP\Events\Exceptions</code></td>
+            <td>
+                During <code>dispatch()</code> if a registered listener class
+                does not exist, or during <code>removeListener()</code> if the
+                listener is not attached to the event.
+            </td>
+        </tr>
+        <tr>
+            <td><code>InvalidListenerException</code></td>
+            <td><code>SigmaPHP\Events\Exceptions</code></td>
+            <td>
+                During <code>dispatch()</code> if a listener class does not
+                implement <code>ListenerInterface</code>.
+            </td>
+        </tr>
+        <tr>
+            <td><code>EventNotFoundException</code></td>
+            <td><code>SigmaPHP\Events\Exceptions</code></td>
+            <td>
+                During <code>removeListener()</code> if no listeners are
+                attached to the specified event.
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Using a Standalone Dispatcher</h3>
+
+<p>
+    In most cases you should use the shared <code>container('dispatcher')</code>
+    service so that listeners remain registered across the application and
+    visible to <code>list:events</code>. However, if you need an isolated
+    dispatcher (for example, inside unit tests), you can instantiate it
+    directly:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+use SigmaPHP\Events\Dispatcher;
+
+$dispatcher = new Dispatcher();
+    </code></pre>
+</div>

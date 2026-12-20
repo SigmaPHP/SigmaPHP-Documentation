@@ -1,0 +1,329 @@
+<p>
+    Listeners define the logic that runs when an event is dispatched. In
+    SigmaPHP, listeners are dedicated classes that implement
+    <code>SigmaPHP\Events\Interfaces\ListenerInterface</code>.
+</p>
+
+<h3>Creating a Listener</h3>
+
+<p>
+    SigmaPHP provides a CLI utility for generating new listener classes. Run
+    the <code>create:listener</code> command followed by the desired class name:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli create:listener NewOrderListener
+    </code></pre>
+</div>
+
+<p>
+    This command generates a new listener class inside your application's
+    configured listeners directory:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Listeners;
+
+use SigmaPHP\Events\Interfaces\ListenerInterface;
+
+class NewOrderListener implements ListenerInterface
+&#123;
+    /**
+     * Process a listener.
+     *
+     * @param object $event
+     * @return void
+     */
+    public function handle(object $event) : void
+    &#123;
+        //
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    By default, listeners are stored in <code>app/Listeners</code>. You can
+    customize this location through the <code>listeners_path</code> setting in
+    <code>config/app.php</code>:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+/**
+ * Listeners files path.
+ */
+'listeners_path' =&gt; env('LISTENERS_PATH', 'app/Listeners'),
+    </code></pre>
+</div>
+
+<h3>Where to Register Listeners</h3>
+
+<p>
+    A clean place to register your application's event listeners is inside the
+    <code>boot()</code> method of a service provider (such as
+    <code>AppServiceProvider</code> or a dedicated provider). Because
+    <code>boot()</code> runs after all providers have completed
+    <code>register()</code>, the <code>dispatcher</code> service is guaranteed
+    to be available in the container:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Providers;
+
+use App\Events\NewOrderEvent;
+use App\Listeners\NewOrderListener;
+use SigmaPHP\Container\Container;
+use SigmaPHP\Container\Interfaces\ServiceProviderInterface;
+
+class AppServiceProvider implements ServiceProviderInterface
+&#123;
+    public function register(Container $container)
+    &#123;
+        //
+    &#125;
+
+    public function boot(Container $container)
+    &#123;
+        $container-&gt;get('dispatcher')-&gt;addListener(
+            NewOrderEvent::class,
+            NewOrderListener::class
+        );
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    Outside of a service provider, you can access the same dispatcher instance
+    using the <code>container('dispatcher')</code> helper function.
+</p>
+
+<h3>Registering a Listener</h3>
+
+<p>
+    Attach a listener class to an event class by passing both class names to
+    <code>addListener()</code>:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Listeners;
+
+use SigmaPHP\Events\Interfaces\ListenerInterface;
+
+class NewOrderListener implements ListenerInterface
+&#123;
+    public function handle(object $event): void
+    &#123;
+        $order = $event-&gt;getOrder();
+
+        echo "New order #&#123;$order['id']&#125; created.\n";
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+use App\Events\NewOrderEvent;
+use App\Listeners\NewOrderListener;
+
+container('dispatcher')-&gt;addListener(
+    NewOrderEvent::class,
+    NewOrderListener::class
+);
+    </code></pre>
+</div>
+
+<p>Keep the following rules in mind when defining listeners:</p>
+
+<ul>
+    <li>
+        Every listener class <strong>must</strong> implement
+        <code>SigmaPHP\Events\Interfaces\ListenerInterface</code>; otherwise,
+        an <code>InvalidListenerException</code> is thrown when the event is
+        dispatched.
+    </li>
+    <li>
+        Listeners are instantiated directly by the dispatcher with
+        <code>new $listener()</code>, so their constructors should not require
+        arguments.
+    </li>
+</ul>
+
+<h3>Listener Priority</h3>
+
+<p>
+    You can control the execution order of listeners by passing an integer
+    priority as the third argument to <code>addListener()</code>. The default
+    priority is <code>0</code>.
+</p>
+
+<p>
+    Listeners with <strong>higher</strong> priority values execute first.
+    Listeners with the same priority execute in the order they were registered:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+use App\Events\NewUserEvent;
+use App\Listeners\NewUserListener;
+use App\Listeners\WelcomeEmailListener;
+
+$dispatcher = container('dispatcher');
+
+// Runs second (lower priority)
+$dispatcher-&gt;addListener(NewUserEvent::class, NewUserListener::class, -10);
+
+// Runs first (higher priority)
+$dispatcher-&gt;addListener(NewUserEvent::class, WelcomeEmailListener::class, 50);
+    </code></pre>
+</div>
+
+<h3>Stopping Propagation</h3>
+
+<p>
+    A listener can prevent subsequent listeners from running for the current
+    event by calling <code>$event-&gt;stopPropagation()</code>:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Listeners;
+
+use SigmaPHP\Events\Interfaces\ListenerInterface;
+
+class ValidateOrderListener implements ListenerInterface
+&#123;
+    public function handle(object $event): void
+    &#123;
+        $order = $event-&gt;getOrder();
+
+        if ($order['total'] &lt;= 0) &#123;
+            $event-&gt;stopPropagation();
+        &#125;
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<h3>Managing Listeners</h3>
+
+<p>
+    The dispatcher provides several helper methods to inspect and remove
+    registered listeners:
+</p>
+
+<h4>Checking if a Listener Exists</h4>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+$exists = $dispatcher-&gt;hasListener(
+    NewOrderEvent::class,
+    NewOrderListener::class
+);
+    </code></pre>
+</div>
+
+<h4>Getting Listener Priority</h4>
+
+<p>
+    Returns the listener's priority integer, or <code>false</code> if the
+    listener is not attached to the given event:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+$priority = $dispatcher-&gt;getListenerPriority(
+    NewOrderEvent::class,
+    NewOrderListener::class
+);
+    </code></pre>
+</div>
+
+<h4>Getting Listeners</h4>
+
+<p>
+    Pass an event class name to retrieve all listeners attached to that event,
+    or omit the argument to retrieve all registered listeners grouped by event:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+// Listeners for a specific event
+$listeners = $dispatcher-&gt;getListeners(NewOrderEvent::class);
+
+// All registered listeners, grouped by event
+$allListeners = $dispatcher-&gt;getListeners();
+    </code></pre>
+</div>
+
+<h4>Removing a Listener</h4>
+
+<p>
+    Use <code>removeListener()</code> to detach a listener from an event:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+$dispatcher-&gt;removeListener(NewOrderEvent::class, NewOrderListener::class);
+    </code></pre>
+</div>
+
+<p>
+    If no listeners are registered for the specified event, an
+    <code>EventNotFoundException</code> is thrown. If the event exists but the
+    specified listener is not attached to it, a
+    <code>ListenerNotFoundException</code> is thrown.
+</p>
+
+<h3>Listing Registered Events</h3>
+
+<p>
+    SigmaPHP includes the <code>list:events</code> CLI command to inspect all
+    registered events, their attached listeners, and their priorities:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli list:events
+    </code></pre>
+</div>
+
+<p>This displays a formatted table similar to the following:</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+-----------------------------------------------------------------------------------------
+| Event                           | Listener                                 | Priority |
+-----------------------------------------------------------------------------------------
+| SigmaPHP\Core\Events\KernelBoot | SigmaPHP\Core\Tests\Events\DummyListener | 5        |
+-----------------------------------------------------------------------------------------
+    </code></pre>
+</div>

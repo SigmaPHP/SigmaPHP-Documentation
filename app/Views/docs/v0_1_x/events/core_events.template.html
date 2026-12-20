@@ -1,0 +1,300 @@
+<p>
+    SigmaPHP automatically dispatches a set of built-in lifecycle events through
+    <code>container('dispatcher')</code> as your HTTP application, view engine,
+    and console CLI run. You can attach listeners to any of these core events to
+    hook into framework execution for logging, monitoring, auditing, or
+    customizing behavior.
+</p>
+
+<p>
+    All core events live under the <code>SigmaPHP\Core\Events</code> namespace
+    and extend <code>SigmaPHP\Events\Event</code>.
+</p>
+
+<div class="alert alert-info">
+    <div class="alert-content">
+        <p>
+            Calling <code>$event-&gt;stopPropagation()</code> inside a listener
+            attached to a core event prevents subsequent listeners for that
+            event from running, but it does not cancel the framework's own
+            execution step.
+        </p>
+    </div>
+</div>
+
+<h3>Available Core Events</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Scope</th>
+            <th>When It Is Dispatched</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>KernelBoot</code></td>
+            <td>HTTP</td>
+            <td>At the start of <code>Kernel::init()</code>, before the router runs.</td>
+        </tr>
+        <tr>
+            <td><code>RouteMatch</code></td>
+            <td>HTTP</td>
+            <td>In <code>CoreActionRunner::execute()</code> when a route is matched, before executing the action.</td>
+        </tr>
+        <tr>
+            <td><code>ActionExecution</code></td>
+            <td>HTTP</td>
+            <td>In <code>CoreActionRunner::execute()</code> right before invoking the route action.</td>
+        </tr>
+        <tr>
+            <td><code>BeforeRender</code></td>
+            <td>Views</td>
+            <td>In <code>ViewHandler::render()</code> right before rendering a template.</td>
+        </tr>
+        <tr>
+            <td><code>ExceptionCaught</code></td>
+            <td>HTTP</td>
+            <td>In <code>CoreActionRunner::execute()</code> when a <code>\Throwable</code> is caught, before <code>ExceptionHandler::handle()</code>.</td>
+        </tr>
+        <tr>
+            <td><code>KernelShutdown</code></td>
+            <td>HTTP</td>
+            <td>At the end of <code>Kernel::init()</code>, after the router finishes.</td>
+        </tr>
+        <tr>
+            <td><code>ConsoleStart</code></td>
+            <td>Console</td>
+            <td>In <code>Console::start()</code> right before running the console application.</td>
+        </tr>
+        <tr>
+            <td><code>ConsoleFinish</code></td>
+            <td>Console</td>
+            <td>In <code>Console::start()</code> right after the console application finishes.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>HTTP Lifecycle Events</h3>
+
+<h4>KernelBoot</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\KernelBoot</code> is dispatched when the HTTP
+    kernel starts processing a request, just before the router begins matching
+    routes.
+</p>
+
+<ul>
+    <li>
+        <code>getApp(): \SigmaPHP\Core\App\Kernel</code> — Returns the current
+        <code>Kernel</code> instance.
+    </li>
+</ul>
+
+<h4>RouteMatch</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\RouteMatch</code> is dispatched after a request
+    matches a route definition and before the route action is executed.
+</p>
+
+<ul>
+    <li>
+        <code>getRoute(): array</code> — Returns the matched route array.
+    </li>
+</ul>
+
+<h4>ActionExecution</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\ActionExecution</code> is dispatched immediately
+    before a route's action (either a controller method or a function-based
+    action) is invoked.
+</p>
+
+<ul>
+    <li>
+        <code>getController(): string</code> — Returns the controller class
+        name, or an empty string (<code>''</code>) for function-based actions.
+    </li>
+    <li>
+        <code>getAction(): string</code> — Returns the action method or function
+        name.
+    </li>
+    <li>
+        <code>getArguments(): array</code> — Returns the arguments passed to the
+        action.
+    </li>
+</ul>
+
+<h4>BeforeRender</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\BeforeRender</code> is dispatched in
+    <code>ViewHandler::render()</code> after shared variables and custom
+    directives have been registered, immediately before the template engine
+    renders the view.
+</p>
+
+<ul>
+    <li>
+        <code>getTemplateEngine(): \SigmaPHP\Template\Engine</code> — Returns
+        the template engine instance.
+    </li>
+    <li>
+        <code>getTemplateName(): string</code> — Returns the name of the
+        template being rendered.
+    </li>
+    <li>
+        <code>getVariables(): array</code> — Returns the variables passed to the
+        template.
+    </li>
+</ul>
+
+<h4>ExceptionCaught</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\ExceptionCaught</code> is dispatched when an
+    uncaught <code>\Throwable</code> occurs during route action execution,
+    immediately before the framework's exception handler processes it.
+</p>
+
+<ul>
+    <li>
+        <code>getException(): \Throwable</code> — Returns the caught exception or
+        error instance.
+    </li>
+</ul>
+
+<h4>KernelShutdown</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\KernelShutdown</code> is dispatched at the end of
+    the HTTP kernel lifecycle, after the router has finished handling the
+    request.
+</p>
+
+<ul>
+    <li>
+        <code>getApp(): \SigmaPHP\Core\App\Kernel</code> — Returns the current
+        <code>Kernel</code> instance.
+    </li>
+</ul>
+
+<h3>Console Lifecycle Events</h3>
+
+<h4>ConsoleStart</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\ConsoleStart</code> is dispatched after all
+    built-in and user-defined commands are loaded, right before the console
+    application runs.
+</p>
+
+<ul>
+    <li>
+        <code>getApp(): \SigmaPHP\Console\App</code> — Returns the console
+        application instance.
+    </li>
+</ul>
+
+<h4>ConsoleFinish</h4>
+
+<p>
+    <code>SigmaPHP\Core\Events\ConsoleFinish</code> is dispatched right after
+    the console application finishes executing a command.
+</p>
+
+<ul>
+    <li>
+        <code>getApp(): \SigmaPHP\Console\App</code> — Returns the console
+        application instance.
+    </li>
+</ul>
+
+<h3>Listening to a Core Event</h3>
+
+<p>
+    Core events use the same listener and registration workflow as custom
+    events. First, create a listener class:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli create:listener LogBeforeRenderListener
+    </code></pre>
+</div>
+
+<p>Implement the <code>handle()</code> method to inspect the event:</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+&lt;?php
+
+namespace App\Listeners;
+
+use SigmaPHP\Events\Interfaces\ListenerInterface;
+
+class LogBeforeRenderListener implements ListenerInterface
+&#123;
+    public function handle(object $event): void
+    &#123;
+        $template = $event-&gt;getTemplateName();
+        $variables = $event-&gt;getVariables();
+
+        // Log or inspect the template and its variables...
+    &#125;
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    Then attach your listener to the core event inside a service provider's
+    <code>boot()</code> method:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+use App\Listeners\LogBeforeRenderListener;
+use SigmaPHP\Core\Events\BeforeRender;
+
+public function boot(Container $container)
+&#123;
+    $container-&gt;get('dispatcher')-&gt;addListener(
+        BeforeRender::class,
+        LogBeforeRenderListener::class
+    );
+&#125;
+    </code></pre>
+</div>
+
+<p>
+    You can verify that your listener is attached by running
+    <code>./bin/sigma-cli list:events</code>.
+</p>
+
+<h3>Dispatching Core Events Manually</h3>
+
+<p>
+    If you ever need to trigger one of the built-in event classes manually in
+    your own code or tests, instantiate it with its required constructor
+    arguments and pass it to <code>container('dispatcher')-&gt;dispatch()</code>:
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-php">
+use SigmaPHP\Core\Events\BeforeRender;
+
+container('dispatcher')-&gt;dispatch(new BeforeRender(
+    $templateEngine,
+    'home/index',
+    ['name' =&gt; 'SigmaPHP']
+));
+    </code></pre>
+</div>

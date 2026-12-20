@@ -97,6 +97,32 @@
 </code></pre>
 </div>
 
+<h4>create:event {event name}</h4>
+
+<p>
+    Generate a new event class.
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli create:event NewOrderEvent
+</code></pre>
+</div>
+
+<h4>create:listener {listener name}</h4>
+
+<p>
+    Generate a new listener class.
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli create:listener NewOrderListener
+</code></pre>
+</div>
+
 <h4>create:middleware {middleware name}</h4>
 
 <p>
@@ -329,6 +355,19 @@
     <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
     <pre><code class="language-bash">
 ./bin/sigma-cli create:uploads
+</code></pre>
+</div>
+
+<h4>list:events</h4>
+
+<p>
+    Display the events and attached listeners registered in the application.
+</p>
+
+<div class="code-card">
+    <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+    <pre><code class="language-bash">
+./bin/sigma-cli list:events
 </code></pre>
 </div>
 
