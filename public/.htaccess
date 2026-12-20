@@ -7,4 +7,8 @@
 
     # Front Controller: route everything to index.php
     RewriteRule ^ index.php [L]
+
+    # Redirect to WWW
+    RewriteCond %{HTTP_HOST} ^sigmaphp.com [NC]
+    RewriteRule ^(.*)$ http://www.sigmaphp.com/$1 [L,R=301]
 </IfModule>
