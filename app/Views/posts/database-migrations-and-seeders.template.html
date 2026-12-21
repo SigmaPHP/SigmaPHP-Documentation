@@ -1,0 +1,93 @@
+{% extend 'layout/base' %}
+
+{% define $title = $post['title'] %}
+{% define $description = $post['excerpt'] %}
+{% define $keywords = "SigmaPHP migrations, SigmaPHP seeders, database schema, PHP migrations, sigma-cli" %}
+
+{% block 'content' %}
+
+<article class="blog-post">
+    <div class="blog-post-header">
+        <h1>{{ $post['title'] }}</h1>
+    </div>
+
+    <div class="blog-meta">
+        <span class="blog-tag">{{ $post['tag'] }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ $post['date'] }}</span>
+        <span>{{ $post['read_time'] }}</span>
+    </div>
+
+    <div class="blog-post-cover">
+        <img src="{% asset('assets/images/blog/' . $post['cover']) %}" alt="{{ $post['title'] }}" />
+    </div>
+
+    <div class="blog-post-content">
+        <p>
+            Migrations allow you to design, organize, and control your database schema using pure PHP.
+            Together with Seeders, SigmaPHP gives you a clean, repeatable workflow for creating tables
+            and populating initial application data.
+        </p>
+
+        <h2>Creating a Migration</h2>
+        <p>
+            Generate a new migration class inside <code>database/migrations</code> with
+            <code>sigma-cli</code>:
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-bash">./bin/sigma-cli create:migration ProductsTable</code></pre>
+        </div>
+
+        <p>
+            Each generated class extends <code>SigmaPHP\DB\Migrations\Migration</code> and defines
+            <code>up()</code> and <code>down()</code> methods to apply or roll back schema changes:
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+use SigmaPHP\DB\Migrations\Migration;
+
+class ProductsTableMigration extends Migration
+{
+    public function up()
+    {
+        $this-&gt;createTable('products', function ($table) {
+            $table-&gt;id();
+            $table-&gt;string('name');
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down()
+    {
+        $this-&gt;dropTable('products');
+    }
+}</code></pre>
+        </div>
+
+        <h2>Populating Data with Seeders</h2>
+        <p>
+            Once your schema is in place, create seeders in <code>database/seeders</code> to insert
+            reference records, default roles, or sample data in a consistent, version-controlled way.
+        </p>
+    </div>
+
+    <div class="blog-post-footer">
+        <a href="/blog" class="blog-back-link">
+            <i class="bi bi-arrow-left"></i> All Blog Posts
+        </a>
+
+        <div class="blog-share">
+            <span class="blog-share-label">Share:</span>
+            <a href="https://x.com/intent/tweet?text={{ urlencode($post['title']) }}&url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://bsky.app/intent/compose?text={{ urlencode($post['title'] . ' ' . baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><i class="bi bi-bluesky"></i></a>
+            <button type="button" class="share-copy-btn" aria-label="Copy link" title="Copy link"><i class="bi bi-link-45deg"></i></button>
+        </div>
+    </div>
+</article>
+
+{% end_block %}

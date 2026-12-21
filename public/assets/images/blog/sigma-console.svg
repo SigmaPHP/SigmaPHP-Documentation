@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="SigmaPHP Console CLI">
+  <rect width="800" height="420" fill="#111111"/>
+  <rect x="95" y="70" width="610" height="280" rx="10" fill="#1a1a1a" stroke="#ffa500" stroke-width="2"/>
+  <rect x="95" y="70" width="610" height="36" rx="10" fill="#222222"/>
+  <text x="125" y="93" fill="#ffa500" font-family="monospace" font-size="13" font-weight="bold">sigma-cli</text>
+  <g font-family="monospace" font-size="15">
+    <text x="130" y="150" fill="#ffa500">$ ./bin/sigma-cli create:command ValidateOrders</text>
+    <text x="130" y="190" fill="#b5b5b5">[OK] Command created in app/Commands/ValidateOrders.php</text>
+    <text x="130" y="240" fill="#ffa500">$ ./bin/sigma-cli orders:validate --strict</text>
+    <text x="130" y="280" fill="#e0e0e0">Processing 128 orders... Done in 0.14s</text>
+  </g>
+</svg>

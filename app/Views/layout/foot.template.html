@@ -6,7 +6,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "SigmaPHP Framework",
-  "url": "https://sigmaphp.com",
+  "url": "https://www.sigmaphp.com",
   "logo": "{% asset('assets/images/SigmaPHP-Logo.png') %}"
 }
 </script>
@@ -20,4 +20,29 @@
             nav.classList.toggle('show');
         });
     }
+
+    if (typeof hljs !== 'undefined' && document.querySelector('.blog-post pre code')) {
+        hljs.highlightAll();
+    }
+
+    document.querySelectorAll('.blog-post .copy-btn').forEach(btn => {
+        if (btn.dataset.copyBound) return;
+        btn.dataset.copyBound = '1';
+        btn.addEventListener('click', () => {
+            const code = btn.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.innerText = 'Copied!';
+                setTimeout(() => btn.innerHTML = '<i class="bi bi-copy"></i>', 1500);
+            });
+        });
+    });
+
+    document.querySelectorAll('.share-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+                setTimeout(() => btn.innerHTML = '<i class="bi bi-link-45deg"></i>', 1500);
+            });
+        });
+    });
 </script>

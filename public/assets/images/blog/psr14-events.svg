@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="PSR-14 Events and Listeners">
+  <rect width="800" height="420" fill="#111111"/>
+  <rect x="85" y="160" width="160" height="100" rx="10" fill="#1a1a1a" stroke="#ffa500" stroke-width="2"/>
+  <text x="165" y="205" fill="#ffa500" font-family="monospace" font-size="15" text-anchor="middle" font-weight="bold">EVENT</text>
+  <text x="165" y="228" fill="#b5b5b5" font-family="monospace" font-size="11" text-anchor="middle">NewOrderEvent</text>
+  <circle cx="400" cy="210" r="58" fill="#1a1a1a" stroke="#ffa500" stroke-width="2.5"/>
+  <text x="400" y="206" fill="#ffa500" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">DISPATCHER</text>
+  <text x="400" y="226" fill="#b5b5b5" font-family="monospace" font-size="11" text-anchor="middle">PSR-14 Sync</text>
+  <line x1="245" y1="210" x2="342" y2="210" stroke="#ffa500" stroke-width="2.5"/>
+  <g stroke="#ffa500" stroke-width="2" fill="none">
+    <line x1="458" y1="190" x2="555" y2="120"/>
+    <line x1="458" y1="210" x2="555" y2="210"/>
+    <line x1="458" y1="230" x2="555" y2="300"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#e0e0e0" stroke-width="1.5">
+    <rect x="555" y="90" width="165" height="55" rx="8"/>
+    <rect x="555" y="182" width="165" height="55" rx="8"/>
+    <rect x="555" y="275" width="165" height="55" rx="8"/>
+  </g>
+  <g fill="#e0e0e0" font-family="monospace" font-size="12" text-anchor="middle">
+    <text x="637" y="122">LoggerListener</text>
+    <text x="637" y="214">MailerListener</text>
+    <text x="637" y="307">AnalyticsListener</text>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+{% extend 'layout/base' %}
+
+{% define $title = $post['title'] %}
+{% define $description = $post['excerpt'] %}
+{% define $keywords = "SigmaPHP ORM, Query Builder, BaseModel, PHP database, migrations" %}
+
+{% block 'content' %}
+
+<article class="blog-post">
+    <div class="blog-post-header">
+        <h1>{{ $post['title'] }}</h1>
+    </div>
+
+    <div class="blog-meta">
+        <span class="blog-tag">{{ $post['tag'] }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ $post['date'] }}</span>
+        <span>{{ $post['read_time'] }}</span>
+    </div>
+
+    <div class="blog-post-cover">
+        <img src="{% asset('assets/images/blog/' . $post['cover']) %}" alt="{{ $post['title'] }}" />
+    </div>
+
+    <div class="blog-post-content">
+        <p>
+            SigmaPHP gives you two complementary ways to work with your database: an object-oriented
+            <strong>ORM</strong> for domain entities and relationships, and a lightweight
+            <strong>Query Builder</strong> when you want direct, array-based SQL queries.
+        </p>
+
+        <h2>Working with ORM Models</h2>
+        <p>
+            Generate a model and its accompanying migration using the CLI tool:
+            <code>./bin/sigma-cli create:model Product</code>. Extending <code>BaseModel</code> lets
+            SigmaPHP map table columns directly to object properties.
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+namespace App\Models;
+
+use SigmaPHP\Core\Models\BaseModel;
+
+class Product extends BaseModel
+{
+    // Automatically maps to the "products" table
+}</code></pre>
+        </div>
+
+        <h2>Using the Query Builder</h2>
+        <p>
+            When you need custom projections, joins, or raw speed without hydrating model objects,
+            pull <code>query_builder</code> from the container. It returns clean associative arrays.
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+$queryBuilder = container('query_builder');
+
+$users = $queryBuilder
+    -&gt;table('users')
+    -&gt;select(['name', 'email'])
+    -&gt;getAll();</code></pre>
+        </div>
+
+        <p>
+            Use Models for everyday CRUD and relations, and reach for the Query Builder whenever
+            reporting or complex queries call for direct SQL control.
+        </p>
+    </div>
+
+    <div class="blog-post-footer">
+        <a href="/blog" class="blog-back-link">
+            <i class="bi bi-arrow-left"></i> All Blog Posts
+        </a>
+
+        <div class="blog-share">
+            <span class="blog-share-label">Share:</span>
+            <a href="https://x.com/intent/tweet?text={{ urlencode($post['title']) }}&url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://bsky.app/intent/compose?text={{ urlencode($post['title'] . ' ' . baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><i class="bi bi-bluesky"></i></a>
+            <button type="button" class="share-copy-btn" aria-label="Copy link" title="Copy link"><i class="bi bi-link-45deg"></i></button>
+        </div>
+    </div>
+</article>
+
+{% end_block %}

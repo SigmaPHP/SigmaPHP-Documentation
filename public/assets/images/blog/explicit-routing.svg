@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Explicit Routing and Middlewares">
+  <rect width="800" height="420" fill="#111111"/>
+  <circle cx="150" cy="210" r="42" fill="#1a1a1a" stroke="#ffa500" stroke-width="2.5"/>
+  <text x="150" y="215" fill="#ffa500" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">HTTP</text>
+  <g stroke="#ffa500" stroke-width="2" fill="none">
+    <path d="M192,210 C250,210 260,115 330,115"/>
+    <path d="M192,210 L330,210"/>
+    <path d="M192,210 C250,210 260,305 330,305"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#2a2a2a" stroke-width="2">
+    <rect x="330" y="85" width="210" height="60" rx="8" stroke="#ffa500"/>
+    <rect x="330" y="180" width="210" height="60" rx="8" stroke="#ffa500"/>
+    <rect x="330" y="275" width="210" height="60" rx="8" stroke="#ffa500"/>
+    <rect x="590" y="165" width="145" height="90" rx="8" stroke="#e0e0e0"/>
+  </g>
+  <g font-family="monospace" font-size="13" text-anchor="middle">
+    <text x="435" y="112" fill="#ffa500">/blog</text>
+    <text x="435" y="131" fill="#b5b5b5" font-size="11">BlogController@index</text>
+    <text x="435" y="207" fill="#ffa500">/blog/{slug}</text>
+    <text x="435" y="226" fill="#b5b5b5" font-size="11">BlogController@show</text>
+    <text x="435" y="302" fill="#ffa500">/api/v1/...</text>
+    <text x="435" y="321" fill="#b5b5b5" font-size="11">Middleware Pipeline</text>
+    <text x="662" y="206" fill="#e0e0e0" font-weight="bold">ACTION</text>
+    <text x="662" y="226" fill="#b5b5b5" font-size="11">Response</text>
+  </g>
+  <g stroke="#666666" stroke-width="1.5" fill="none" stroke-dasharray="4 4">
+    <line x1="540" y1="115" x2="590" y2="195"/>
+    <line x1="540" y1="210" x2="590" y2="210"/>
+    <line x1="540" y1="305" x2="590" y2="225"/>
+  </g>
+</svg>

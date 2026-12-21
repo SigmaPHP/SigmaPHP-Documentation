@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Database Migrations and Seeders">
+  <rect width="800" height="420" fill="#111111"/>
+  <g fill="#1a1a1a" stroke="#ffa500" stroke-width="2">
+    <rect x="115" y="105" width="220" height="210" rx="10"/>
+    <rect x="465" y="105" width="220" height="210" rx="10"/>
+  </g>
+  <rect x="115" y="105" width="220" height="42" rx="10" fill="#222222"/>
+  <rect x="465" y="105" width="220" height="42" rx="10" fill="#222222"/>
+  <text x="225" y="131" fill="#ffa500" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">MIGRATIONS</text>
+  <text x="575" y="131" fill="#ffa500" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">SEEDERS</text>
+  <g fill="#b5b5b5" font-family="monospace" font-size="13" text-anchor="middle">
+    <text x="225" y="190">up() / down()</text>
+    <text x="225" y="225">Schema Tables</text>
+    <text x="225" y="260">Pure PHP</text>
+    <text x="575" y="190">Initial Data</text>
+    <text x="575" y="225">Reusable Seeders</text>
+    <text x="575" y="260">sigma-cli</text>
+  </g>
+  <g stroke="#ffa500" stroke-width="2.5" fill="none">
+    <line x1="335" y1="210" x2="465" y2="210"/>
+    <polyline points="455,204 465,210 455,216"/>
+  </g>
+</svg>

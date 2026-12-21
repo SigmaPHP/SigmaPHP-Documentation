@@ -1,0 +1,108 @@
+{% extend 'layout/base' %}
+
+{% define $title = $post['title'] %}
+{% define $description = $post['excerpt'] %}
+{% define $keywords = "SigmaPHP routing, PHP router, middlewares, named routes, web.php" %}
+
+{% block 'content' %}
+
+<article class="blog-post">
+    <div class="blog-post-header">
+        <h1>{{ $post['title'] }}</h1>
+    </div>
+
+    <div class="blog-meta">
+        <span class="blog-tag">{{ $post['tag'] }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ $post['date'] }}</span>
+        <span>{{ $post['read_time'] }}</span>
+    </div>
+
+    <div class="blog-post-cover">
+        <img src="{% asset('assets/images/blog/' . $post['cover']) %}" alt="{{ $post['title'] }}" />
+    </div>
+
+    <div class="blog-post-content">
+        <p>
+            Routing in SigmaPHP is explicit and easy to scale. Instead of chaining global static calls
+            across scattered files, routes are defined as plain PHP arrays inside <code>app/Routes/</code>,
+            making them simple to read, version, and organize into separate files such as
+            <code>web.php</code> and <code>api.php</code>.
+        </p>
+
+        <h2>Defining Routes with Plain Arrays</h2>
+        <p>
+            At minimum, a route needs a <code>path</code>, a <code>controller</code>, and an
+            <code>action</code> (or an invokable controller). Adding a <code>name</code> and explicit
+            HTTP <code>method</code> keeps URL generation and request handling clean.
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+use App\Controllers\BlogController;
+
+return [
+    [
+        'name' =&gt; 'blog.index',
+        'path' =&gt; '/blog',
+        'method' =&gt; 'get',
+        'controller' =&gt; BlogController::class,
+        'action' =&gt; 'index',
+    ],
+    [
+        'name' =&gt; 'blog.show',
+        'path' =&gt; '/blog/{slug}',
+        'method' =&gt; 'get',
+        'controller' =&gt; BlogController::class,
+        'action' =&gt; 'show',
+    ],
+];</code></pre>
+        </div>
+
+        <h2>Handling Parameters &amp; Multiple HTTP Methods</h2>
+        <p>
+            Route parameters like <code>{slug}</code> or optional parameters like <code>{name?}</code>
+            are passed directly into your controller action. A single route can also accept multiple HTTP
+            methods by separating them with a comma, such as <code>'get,post'</code>.
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+return [
+    [
+        'name' =&gt; 'users.profile',
+        'path' =&gt; '/users/profile/{id?}',
+        'method' =&gt; 'get,post',
+        'controller' =&gt; UserController::class,
+        'action' =&gt; 'profile',
+    ],
+];</code></pre>
+        </div>
+
+        <h2>Attaching Middlewares</h2>
+        <p>
+            Need authentication, rate limiting, or request logging? Generate a middleware with
+            <code>./bin/sigma-cli create:middleware AuthMiddleware</code> and attach it to any route
+            to intercept requests before they reach your controller.
+        </p>
+    </div>
+
+    <div class="blog-post-footer">
+        <a href="/blog" class="blog-back-link">
+            <i class="bi bi-arrow-left"></i> All Blog Posts
+        </a>
+
+        <div class="blog-share">
+            <span class="blog-share-label">Share:</span>
+            <a href="https://x.com/intent/tweet?text={{ urlencode($post['title']) }}&url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://bsky.app/intent/compose?text={{ urlencode($post['title'] . ' ' . baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><i class="bi bi-bluesky"></i></a>
+            <button type="button" class="share-copy-btn" aria-label="Copy link" title="Copy link"><i class="bi bi-link-45deg"></i></button>
+        </div>
+    </div>
+</article>
+
+{% end_block %}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Zero-Magic Architecture">
+  <rect width="800" height="420" fill="#111111"/>
+  <g stroke="#222222" stroke-width="1">
+    <line x1="0" y1="70" x2="800" y2="70"/><line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/><line x1="0" y1="280" x2="800" y2="280"/>
+    <line x1="0" y1="350" x2="800" y2="350"/>
+    <line x1="160" y1="0" x2="160" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/>
+    <line x1="480" y1="0" x2="480" y2="420"/><line x1="640" y1="0" x2="640" y2="420"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#ffa500" stroke-width="2">
+    <rect x="70" y="165" width="130" height="90" rx="8"/>
+    <rect x="245" y="165" width="130" height="90" rx="8"/>
+    <rect x="420" y="165" width="130" height="90" rx="8"/>
+    <rect x="595" y="165" width="135" height="90" rx="8"/>
+  </g>
+  <g stroke="#ffa500" stroke-width="2.5" fill="none">
+    <line x1="200" y1="210" x2="245" y2="210"/>
+    <polyline points="236,204 245,210 236,216"/>
+    <line x1="375" y1="210" x2="420" y2="210"/>
+    <polyline points="411,204 420,210 411,216"/>
+    <line x1="550" y1="210" x2="595" y2="210"/>
+    <polyline points="586,204 595,210 586,216"/>
+  </g>
+  <g fill="#e0e0e0" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">
+    <text x="135" y="205" fill="#ffa500">KERNEL</text>
+    <text x="135" y="226" font-size="11" fill="#b5b5b5">init()</text>
+    <text x="310" y="205" fill="#ffa500">CONTAINER</text>
+    <text x="310" y="226" font-size="11" fill="#b5b5b5">register &amp; boot</text>
+    <text x="485" y="205" fill="#ffa500">ROUTER</text>
+    <text x="485" y="226" font-size="11" fill="#b5b5b5">middlewares</text>
+    <text x="662" y="205" fill="#ffa500">RESPONSE</text>
+    <text x="662" y="226" font-size="11" fill="#b5b5b5">controller</text>
+  </g>
+  <text x="400" y="75" fill="#ffa500" font-family="monospace" font-size="16" text-anchor="middle" letter-spacing="3">SIGMAPHP REQUEST LIFECYCLE</text>
+  <text x="400" y="345" fill="#777777" font-family="monospace" font-size="13" text-anchor="middle">Zero Boilerplate • Zero Magic • Full Control</text>
+</svg>

@@ -1,0 +1,83 @@
+{% extend 'layout/base' %}
+
+{% define $title = $post['title'] %}
+{% define $description = $post['excerpt'] %}
+{% define $keywords = "SigmaPHP events, PSR-14, event dispatcher, listeners, PHP" %}
+
+{% block 'content' %}
+
+<article class="blog-post">
+    <div class="blog-post-header">
+        <h1>{{ $post['title'] }}</h1>
+    </div>
+
+    <div class="blog-meta">
+        <span class="blog-tag">{{ $post['tag'] }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ $post['date'] }}</span>
+        <span>{{ $post['read_time'] }}</span>
+    </div>
+
+    <div class="blog-post-cover">
+        <img src="{% asset('assets/images/blog/' . $post['cover']) %}" alt="{{ $post['title'] }}" />
+    </div>
+
+    <div class="blog-post-content">
+        <p>
+            SigmaPHP includes a lightweight, <strong>PSR-14 compatible</strong> Events component.
+            By emitting an event whenever an important domain action occurs, you keep your core logic
+            decoupled from side effects like logging, emails, and analytics.
+        </p>
+
+        <h2>Generating an Event</h2>
+        <p>
+            Create a new event class in <code>app/Events</code> using the CLI utility:
+        </p>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-bash">./bin/sigma-cli create:event NewOrderEvent</code></pre>
+        </div>
+
+        <div class="code-card">
+            <button class="copy-btn" title="copy"><i class="bi bi-copy"></i></button>
+            <pre><code class="language-php">&lt;?php
+
+namespace App\Events;
+
+use SigmaPHP\Events\Event;
+
+class NewOrderEvent extends Event
+{
+    public $orderId;
+
+    public function __construct($orderId)
+    {
+        $this-&gt;orderId = $orderId;
+    }
+}</code></pre>
+        </div>
+
+        <h2>Dispatching Synchronously</h2>
+        <p>
+            Event dispatching in SigmaPHP is synchronous: <code>container('dispatcher')-&gt;dispatch(...)</code>
+            executes every registered listener in priority order within the same process before returning.
+            For heavy background tasks, a listener can push a job to an external queue such as SQS or RabbitMQ.
+        </p>
+    </div>
+
+    <div class="blog-post-footer">
+        <a href="/blog" class="blog-back-link">
+            <i class="bi bi-arrow-left"></i> All Blog Posts
+        </a>
+
+        <div class="blog-share">
+            <span class="blog-share-label">Share:</span>
+            <a href="https://x.com/intent/tweet?text={{ urlencode($post['title']) }}&url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://bsky.app/intent/compose?text={{ urlencode($post['title'] . ' ' . baseUrl() . '/blog/' . $post['slug']) }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><i class="bi bi-bluesky"></i></a>
+            <button type="button" class="share-copy-btn" aria-label="Copy link" title="Copy link"><i class="bi bi-link-45deg"></i></button>
+        </div>
+    </div>
+</article>
+
+{% end_block %}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="SigmaPHP Template Engine">
+  <rect width="800" height="420" fill="#111111"/>
+  <rect x="110" y="65" width="580" height="290" rx="10" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="2"/>
+  <rect x="110" y="65" width="580" height="38" rx="10" fill="#222222"/>
+  <circle cx="136" cy="84" r="6" fill="#ffa500"/>
+  <circle cx="158" cy="84" r="6" fill="#555555"/>
+  <circle cx="180" cy="84" r="6" fill="#555555"/>
+  <text x="400" y="89" fill="#b5b5b5" font-family="monospace" font-size="13" text-anchor="middle">blog.template.html</text>
+  <g font-family="monospace" font-size="18" font-weight="bold">
+    <text x="155" y="155" fill="#ffa500">{% extend 'layout/base' %}</text>
+    <text x="155" y="205" fill="#e0e0e0">{% block 'content' %}</text>
+    <text x="195" y="250" fill="#ffa500">{{ $post['title'] }}</text>
+    <text x="195" y="290" fill="#777777">{-- compiled &amp; cached --}</text>
+    <text x="155" y="330" fill="#e0e0e0">{% end_block %}</text>
+  </g>
+</svg>

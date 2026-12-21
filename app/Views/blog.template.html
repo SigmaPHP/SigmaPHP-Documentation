@@ -1,0 +1,84 @@
+{% extend 'layout/base' %}
+
+{% define $title = "Blog" %}
+{% define $description = "Articles, guides, and deep dives into SigmaPHP—covering zero-magic architecture, routing, templates, ORM, events, and CLI tooling." %}
+{% define $keywords = "SigmaPHP blog, PHP framework articles, SigmaPHP tutorials, lightweight PHP framework, clean architecture PHP" %}
+
+{% block 'content' %}
+
+<section class="blog-header">
+    <h1>SigmaPHP Blog</h1>
+    <div class="line"></div>
+    <p>
+        Guides, architectural notes, and practical examples from the SigmaPHP framework documentation.
+    </p>
+</section>
+
+<section class="blog-section">
+    <div class="blog-grid" id="blog-grid">
+        {% for $post in $posts %}
+            <article class="blog-card">
+                <a href="/blog/{{ $post['slug'] }}" class="blog-card-cover">
+                    <img src="{% asset('assets/images/blog/') %}{{ $post['cover'] }}" alt="{{ $post['title'] }}" />
+                </a>
+
+                <div class="blog-card-body">
+                    <div class="blog-meta">
+                        <span class="blog-tag">{{ $post['tag'] }}</span>
+                        <span><i class="bi bi-calendar3"></i> {{ $post['date'] }}</span>
+                        <span>{{ $post['read_time'] }}</span>
+                    </div>
+
+                    <h2 class="blog-card-title">
+                        <a href="/blog/{{ $post['slug'] }}">{{ $post['title'] }}</a>
+                    </h2>
+
+                    <p class="blog-card-excerpt">{{ $post['excerpt'] }}</p>
+
+                    <a href="/blog/{{ $post['slug'] }}" class="blog-read-more">
+                        Read Article <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+        {% end_for %}
+    </div>
+
+    <div class="blog-load-more-wrap" id="load-more-wrap" hidden>
+        <button type="button" class="blog-load-more-btn" id="load-more-btn">
+            Load More Posts
+        </button>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const batchSize = 6;
+        const cards = document.querySelectorAll('#blog-grid .blog-card');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const loadMoreWrap = document.getElementById('load-more-wrap');
+
+        if (cards.length <= batchSize) {
+            return;
+        }
+
+        for (let i = batchSize; i < cards.length; i++) {
+            cards[i].classList.add('is-hidden');
+        }
+
+        loadMoreWrap.hidden = false;
+
+        loadMoreBtn.addEventListener('click', function () {
+            const hiddenCards = document.querySelectorAll('#blog-grid .blog-card.is-hidden');
+
+            for (let i = 0; i < batchSize && i < hiddenCards.length; i++) {
+                hiddenCards[i].classList.remove('is-hidden');
+            }
+
+            if (document.querySelectorAll('#blog-grid .blog-card.is-hidden').length === 0) {
+                loadMoreWrap.hidden = true;
+            }
+        });
+    })();
+</script>
+
+{% end_block %}
