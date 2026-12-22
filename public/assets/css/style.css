@@ -328,6 +328,21 @@ footer {
     cursor: pointer;
 }
 
+.docs-sidebar .nav-sub a.active {
+    color: var(--brand);
+    font-weight: 600;
+    background: var(--bg);
+}
+
+.docs-sidebar .nav-toggle.active {
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.docs-sidebar .nav-group.active .nav-sub {
+    display: block;
+}
+
 /* Docs Content */
 .docs-content {
     flex: 1;
@@ -368,7 +383,7 @@ footer {
 .copy-btn {
     position: absolute;
     top: 15px;
-    right: 15px;
+    right: 20px;
     padding: 4px 8px;
     background: var(--brand);
     border: none;
