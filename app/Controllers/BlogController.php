@@ -19,7 +19,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'zero-magic-architecture-in-sigmaphp',
                 'title' => 'Zero-Magic Architecture: How SigmaPHP Bootstraps a Request',
-                'date' => '2026-12-15',
+                'date' => '2026-12-21',
                 'read_time' => '5 min read',
                 'tag' => 'Architecture',
                 'cover' => 'zero-magic-architecture.svg',
@@ -28,7 +28,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'explicit-routing-and-middlewares',
                 'title' => 'Explicit Routing & Middlewares in SigmaPHP',
-                'date' => '2026-11-28',
+                'date' => '2026-12-21',
                 'read_time' => '4 min read',
                 'tag' => 'Routing',
                 'cover' => 'explicit-routing.svg',
@@ -37,7 +37,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'building-views-with-sigma-template-engine',
                 'title' => 'Mastering the SigmaPHP Template Engine',
-                'date' => '2026-11-10',
+                'date' => '2026-12-21',
                 'read_time' => '6 min read',
                 'tag' => 'Views',
                 'cover' => 'template-engine.svg',
@@ -46,7 +46,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'database-orm-vs-query-builder',
                 'title' => 'Choosing Between SigmaPHP ORM and Query Builder',
-                'date' => '2026-10-22',
+                'date' => '2026-12-21',
                 'read_time' => '5 min read',
                 'tag' => 'Database',
                 'cover' => 'orm-vs-query-builder.svg',
@@ -55,7 +55,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'event-driven-workflows-with-psr14-events',
                 'title' => 'Event-Driven Workflows with PSR-14 Events',
-                'date' => '2026-10-05',
+                'date' => '2026-12-21',
                 'read_time' => '4 min read',
                 'tag' => 'Events',
                 'cover' => 'psr14-events.svg',
@@ -64,7 +64,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'building-cli-tools-with-sigma-console',
                 'title' => 'Building Custom CLI Commands with SigmaPHP Console',
-                'date' => '2026-09-18',
+                'date' => '2026-12-21',
                 'read_time' => '5 min read',
                 'tag' => 'Console',
                 'cover' => 'sigma-console.svg',
@@ -73,7 +73,7 @@ class BlogController extends BaseController
             [
                 'slug' => 'database-migrations-and-seeders',
                 'title' => 'Managing Schema Changes with SigmaPHP Migrations & Seeders',
-                'date' => '2026-09-02',
+                'date' => '2026-12-21',
                 'read_time' => '4 min read',
                 'tag' => 'Database',
                 'cover' => 'migrations-seeders.svg',
